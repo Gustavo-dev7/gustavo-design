@@ -192,14 +192,9 @@ header{overflow:clip}
 .telas figure:nth-child(odd){transform:rotate(-.7deg)}
 .telas figure:nth-child(even){margin-top:clamp(28px,4vw,52px);transform:rotate(.7deg)}
 .telas .legenda{font-size:clamp(20px,2.6vw,26px)}
-/* fluxo das 114 telas: prova secundária, menor e centralizada */
-.fluxo-prova{max-width:620px;margin:clamp(48px,7vw,76px) auto 0}
-.fluxo{transform:rotate(-.6deg)}
-.fluxo .legenda{font-size:clamp(21px,2.6vw,26px)}
 @media (max-width:700px){
   .telas{gap:14px}
   .telas figure:nth-child(even){margin-top:30px}
-  .fluxo{max-width:430px}
 }
 /* sistema de frota: título e texto em cima, painel em largura
    ampla embaixo — tela de sistema precisa ser lida, não encolhida
@@ -656,6 +651,19 @@ small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
   .lb{display:none!important}
   .capa-visual,.projeto,.pacote,.prova-item,.servico,.passo,.faq-item{break-inside:avoid}
 }
+
+/* celular: página mais curta */
+@media (max-width:700px){
+  section{padding:52px 0}
+  .indice{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+  .indice a:nth-child(n){width:auto;margin:0}
+  .indice span{display:block;font-size:19px;background:none;transform:none;margin-top:12px;padding:0}
+  .indice small{margin-top:2px}
+  .telas{grid-template-columns:1fr;gap:26px}
+  .telas figure:nth-child(n){margin-top:0}
+  /* repete prazo, Canva e ajuste, já ditos em Como funciona, Pacotes e nas perguntas */
+  .prova{display:none}
+}
 </style>
 </head>
 <body>
@@ -671,7 +679,7 @@ small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
     <div class="capa-texto">
       <span class="quem">oi, eu sou o Gustavo</span>
       <h1 aria-label="Sites e artes que fazem seu negócio parecer grande."><span class="destaque">Sites</span> e <span class="destaque">artes</span><br>que fazem seu<br>negócio parecer<br>grande<span class="ponto">.</span></h1>
-      <p class="credencial"><b>Designer &amp; desenvolvedor</b><span class="sep">·</span>Bacharelado em Tecnologia da Informação (BTI)<span class="sep">·</span>UFERSA — Campus Pau dos Ferros/RN</p>
+      <p class="credencial"><b>Designer &amp; desenvolvedor</b><span class="sep">·</span><b>Co-CEO da FourByte Sistemas</b><span class="sep">·</span>Bacharelado em Tecnologia da Informação (BTI)<span class="sep">·</span>UFERSA — Campus Pau dos Ferros/RN</p>
     </div>
     <figure class="capa-visual">
       <a class="capa-tela" href="#projeto-sistema-frota" aria-label="Ver o projeto do sistema de frota">
@@ -728,7 +736,7 @@ small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
     </article>
 
     <!-- Design web 2: sistema de frota (painel amplo + telas reais
-         + fluxo menor) -->
+         ) -->
     <article class="projeto web amplo" id="projeto-sistema-frota">
       <div class="amplo-topo">
         <div>
@@ -750,26 +758,20 @@ small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
       </figure>
       <div class="telas">
         <figure>
-          <button class="shot" data-full="assets/frota-mapa.webp" aria-label="Ampliar tela do mapa ao vivo do sistema de frota"><img src="assets/frota-mapa.webp" alt="Tela Mapa ao vivo do sistema de frota, com a posição e a velocidade dos caminhões em tempo real" loading="lazy" decoding="async"></button>
+          <button class="shot" data-full="assets/frota-mapa.webp" aria-label="Ampliar tela do mapa ao vivo do sistema de frota"><img src="assets/frota-mapa-zoom.webp" alt="Tela Mapa ao vivo do sistema de frota, com a posição e a velocidade dos caminhões em tempo real" loading="lazy" decoding="async"></button>
           <figcaption class="legenda">mapa ao vivo — posição e velocidade dos caminhões</figcaption>
         </figure>
         <figure>
-          <button class="shot" data-full="assets/frota-rotas.webp" aria-label="Ampliar tela de planos de rota do sistema de frota"><img src="assets/frota-rotas.webp" alt="Tela Planos de rota do sistema de frota, com o percurso montado para cada caminhão e dia" loading="lazy" decoding="async"></button>
+          <button class="shot" data-full="assets/frota-rotas.webp" aria-label="Ampliar tela de planos de rota do sistema de frota"><img src="assets/frota-rotas-zoom.webp" alt="Tela Planos de rota do sistema de frota, com o percurso montado para cada caminhão e dia" loading="lazy" decoding="async"></button>
           <figcaption class="legenda">planos de rota — o percurso de cada caminhão no dia</figcaption>
         </figure>
         <figure>
-          <button class="shot" data-full="assets/frota-cte.webp" aria-label="Ampliar tela de CT-e do sistema de frota"><img src="assets/frota-cte.webp" alt="Tela CT-e do sistema de frota, com os conhecimentos de transporte eletrônicos emitidos e seus status" loading="lazy" decoding="async"></button>
+          <button class="shot" data-full="assets/frota-cte.webp" aria-label="Ampliar tela de CT-e do sistema de frota"><img src="assets/frota-cte-zoom.webp" alt="Tela CT-e do sistema de frota, com os conhecimentos de transporte eletrônicos emitidos e seus status" loading="lazy" decoding="async"></button>
           <figcaption class="legenda">CT-e — documentos emitidos e status</figcaption>
         </figure>
         <figure>
-          <button class="shot" data-full="assets/frota-mdfe.webp" aria-label="Ampliar tela de MDF-e do sistema de frota"><img src="assets/frota-mdfe.webp" alt="Tela MDF-e do sistema de frota, com os manifestos de documentos fiscais de cada viagem" loading="lazy" decoding="async"></button>
+          <button class="shot" data-full="assets/frota-mdfe.webp" aria-label="Ampliar tela de MDF-e do sistema de frota"><img src="assets/frota-mdfe-zoom.webp" alt="Tela MDF-e do sistema de frota, com os manifestos de documentos fiscais de cada viagem" loading="lazy" decoding="async"></button>
           <figcaption class="legenda">MDF-e — manifestos de cada viagem</figcaption>
-        </figure>
-      </div>
-      <div class="fluxo-prova">
-        <figure class="fluxo">
-          <button class="shot" data-full="assets/frota-fluxo.webp" aria-label="Ampliar fluxo do protótipo com 114 telas ligadas"><img src="assets/frota-fluxo.webp" alt="Canvas do Figma com as 114 telas do protótipo ligadas por linhas de navegação" loading="lazy" decoding="async"></button>
-          <figcaption class="legenda">e o fluxo inteiro, ligando as 114 telas ↑</figcaption>
         </figure>
       </div>
     </article>
@@ -910,6 +912,10 @@ small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
       <h2>Olá<span class="ponto">,</span></h2>
       <p><span class="hl">Me chamo Gustavo</span>, designer e desenvolvedor. Trabalho com duas frentes, no mesmo nível: <span class="hl">site e arte</span>. Site para sua empresa ser encontrada quando o cliente procura; arte para seu time, campeonato ou negócio aparecer com padrão profissional. Do conceito à entrega — e, nas artes, com arquivo editável no Canva para você reusar quando quiser.</p>
       <dl class="ficha">
+        <div>
+          <dt>Empresa</dt>
+          <dd><b>Co-CEO da FourByte Sistemas</b> — software sob medida para pequenas e médias empresas.</dd>
+        </div>
         <div>
           <dt>Formação</dt>
           <dd><b>Bacharelado em Tecnologia da Informação</b> <span class="sigla">(BTI)</span> — UFERSA, Campus Pau dos Ferros/RN. Também cursa <b>Engenharia de Software</b>.</dd>
