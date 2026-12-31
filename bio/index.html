@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111110">
+<link rel="icon" type="image/png" href="/assets/icone.png">
+<link rel="apple-touch-icon" href="/assets/icone-toque.png">
+<title>Gustavo — Portfólio</title>
+<meta name="description" content="Sites e artes que fazem seu negócio parecer grande — Gustavo, designer e desenvolvedor. Site e arte no mesmo padrão, arte editável no Canva.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gustavo — Portfólio">
+<meta property="og:description" content="Sites e artes que fazem seu negócio parecer grande. Site e arte no mesmo padrão — arte editável no Canva, arte de jogo em até 24h.">
+<meta property="og:url" content="https://gustavo-design.vercel.app/bio">
+<meta property="og:image" content="https://gustavo-design.vercel.app/assets/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PORTFÓLIO DO GUSTAVO — arquivo único, fácil de atualizar.
+   Pra trocar preço, texto ou foto: procura o comentário da
+   seção no HTML (CAPA, PROJETOS, PROVA, OLÁ, SERVIÇOS, PACOTES...).
+   As imagens ficam na pasta assets/.
+   Visual: cartaz de jogo — tipografia gigante, laranja queimado
+   (sem neon), como era antes do roxo, foto
+   torta, nada de caixinha arredondada.
+   Interações no espírito da Ruixen UI (ruixen.com): a
+   biblioteca é React/shadcn, então aqui os padrões dela
+   foram recriados em CSS/JS puro pra continuar arquivo
+   único — física de mola e toque tátil nos botões e nas
+   artes, faixa em marquee, brilho que segue o mouse,
+   entrada em cascata (staggered), preço contando e o
+   FAQ em cascata (staggered-faq-section do kit).
+   ============================================================ */
+:root{
+  --preto:#111110;
+  --papel:#f2ede3;
+  --laranja:#c2440f;        /* laranja queimado: fundo claro, faixa e pacote */
+  --laranja-claro:#e4571e;  /* laranja no fundo preto, sem neon */
+  --cinza:#555;
+  --display:"Anton",Impact,sans-serif;
+  --sans:"Archivo",system-ui,sans-serif;
+  --mao:"Caveat",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;background:var(--preto);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--laranja-claro);outline-offset:3px}
+.wrap{width:min(1180px,100% - 44px);margin-inline:auto}
+section{padding:clamp(76px,10vw,140px) 0;overflow:clip}
+.preto{background:var(--preto);color:#fff}
+.claro{background:var(--papel);color:var(--preto)}
+
+/* título de seção: gigante, encostado na esquerda, sem enfeite */
+.titulo{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(58px,10vw,118px);line-height:.95;letter-spacing:.01em;margin-bottom:clamp(44px,6vw,76px)}
+.titulo .ponto{color:var(--laranja)}
+.preto .titulo .ponto{color:var(--laranja-claro)}
+.titulo.vazado{color:transparent;-webkit-text-stroke:2px #fff}
+.titulo.vazado .ponto{-webkit-text-stroke:0;color:var(--laranja-claro)}
+
+/* anotação de marcador, como rabisco em cima da prova */
+.nota-mao{font-family:var(--mao);font-weight:700;font-size:clamp(24px,3vw,31px);line-height:1.15;color:var(--laranja);transform:rotate(-2deg);display:inline-block}
+.preto .nota-mao{color:var(--laranja-claro)}
+
+/* link de ação: texto sublinhado de marcador, sem botão em pílula */
+.btn{display:inline-block;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:17px;text-decoration:none;padding:9px 4px 8px;border-bottom:4px solid var(--laranja-claro);transition:background .15s,color .15s}
+.btn:hover{background:var(--laranja);color:#fff;border-bottom-color:var(--laranja)}
+.claro .btn{border-bottom-color:var(--laranja)}
+
+/* ---------- barra do topo / rodapé ---------- */
+.barra{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #fff;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:clamp(13px,1.8vw,17px);padding:16px clamp(20px,4vw,44px)}
+.barra a{text-decoration:none;padding:8px 2px;margin:-8px -2px}
+.barra a:hover{color:var(--laranja-claro)}
+
+/* ---------- capa: chamada direta + prova visual ao lado ----------
+   A chamada diz o que ele faz (site e arte, no mesmo nível) e a
+   colagem à direita mostra os dois: tela de sistema + arte de
+   campeão, peças que já estão nos projetos logo abaixo. */
+header{overflow:clip}
+.capa{display:grid;grid-template-columns:1.14fr .86fr;grid-template-areas:"texto visual" "apoio visual";column-gap:clamp(40px,5vw,72px);row-gap:36px;align-items:center;padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)}
+.capa-texto{grid-area:texto;min-width:0}
+.capa-apoio{grid-area:apoio;min-width:0;align-self:start}
+.capa .quem{font-family:var(--mao);font-weight:700;font-size:clamp(26px,3.4vw,36px);color:var(--laranja-claro);transform:rotate(-2.5deg);display:inline-block;margin-bottom:14px}
+.capa h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,6.6vw,84px);line-height:.96;letter-spacing:.005em}
+.capa h1 .destaque{color:var(--laranja-claro)}
+.capa h1 .ponto{color:var(--laranja-claro)}
+.capa .credencial{margin-top:24px;max-width:52ch;font-size:15px;line-height:1.65;letter-spacing:.02em;color:#c9c9c9}
+.capa .credencial b{color:#fff;font-weight:600}
+.capa .credencial .sep{color:var(--laranja-claro);font-weight:600;padding:0 6px}
+.capa .frase{max-width:52ch;font-size:17px;line-height:1.75;color:#d8d8d8}
+.capa .frase b{color:#fff;font-weight:600}
+.capa .acoes{margin-top:34px;display:flex;gap:34px;flex-wrap:wrap}
+/* colagem da capa: tela larga atrás, arte em pé na frente,
+   tortas como o resto do cartaz — e cada uma leva ao projeto */
+.capa-visual{grid-area:visual;position:relative;min-width:0;align-self:start;margin-top:clamp(36px,4.5vw,64px);padding-bottom:58px}
+.capa-visual a{display:block;text-decoration:none}
+.capa-visual img{width:100%;border:2px solid var(--papel);box-shadow:14px 14px 0 var(--laranja)}
+.capa-tela{position:relative;width:96%;transform:rotate(1.1deg);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.capa-arte{position:absolute;right:0;bottom:0;width:43%;transform:rotate(-3deg);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.capa-tag{position:absolute;font-family:var(--mao);font-weight:700;font-size:clamp(21px,2.4vw,27px);line-height:1;color:#fff;background:var(--preto);border-bottom:3px solid var(--laranja-claro);padding:5px 12px 7px;transform:rotate(-2deg);white-space:nowrap}
+.tag-tela{top:-17px;left:14px}
+.tag-arte{right:2px;bottom:-19px;transform:rotate(1.5deg)}
+@media (hover:hover) and (pointer:fine){
+  .capa-tela:hover{transform:rotate(.3deg) translateY(-4px)}
+  .capa-arte:hover{transform:rotate(-1.4deg) translateY(-5px)}
+}
+@media (prefers-reduced-motion:reduce){.capa-tela,.capa-arte{transition:none}}
+/* faixa laranja torta, igual chamada colada no muro da arena */
+.faixa-laranja{background:var(--laranja);color:#fff;font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-size:clamp(16px,2.6vw,26px);white-space:nowrap;overflow:hidden;padding:13px 0;transform:rotate(-1.3deg) scale(1.03);margin-bottom:26px}
+.faixa-laranja span{padding:0 14px}
+
+/* ---------- olá / sobre ---------- */
+.ola-grid{display:grid;grid-template-columns:1.08fr .72fr;gap:clamp(44px,7vw,110px);align-items:start}
+.ola h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(84px,13vw,168px);line-height:.92;margin-bottom:40px}
+.ola h2 .ponto{color:var(--laranja)}
+.ola p{font-size:clamp(16.5px,1.9vw,18.5px);line-height:1.8;margin-bottom:24px;max-width:58ch}
+.ola p .hl,.projeto p .hl{font-weight:600;background:linear-gradient(transparent 62%,rgba(194,68,15,.30) 62%)}
+/* ficha profissional: formação e atuação em linhas organizadas */
+.ficha{border-top:3px solid var(--preto);margin:6px 0 30px}
+.ficha>div{display:grid;grid-template-columns:168px 1fr;gap:clamp(18px,3vw,36px);padding:17px 0;border-bottom:1px dashed #b9b9b4}
+.ficha dt{font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-size:15px;line-height:1.45;color:var(--laranja);padding-top:3px}
+.ficha dd{font-size:clamp(15.5px,1.8vw,17.5px);line-height:1.65}
+.ficha dd b{font-weight:600}
+.ficha dd .sigla{font-weight:600;color:var(--laranja);white-space:nowrap}
+.foto{margin-top:clamp(16px,5vw,84px);transform:rotate(-2deg)}
+.foto img{width:100%;aspect-ratio:3/3.5;object-fit:cover;object-position:center 20%;filter:grayscale(1);box-shadow:16px 16px 0 var(--laranja)}
+.foto figcaption{margin-top:26px;font-family:var(--mao);font-weight:700;font-size:29px;color:var(--laranja);transform:rotate(-1.5deg)}
+.foto figcaption span{color:var(--preto);font-size:24px}
+
+/* ---------- skills ---------- */
+.skills-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(44px,7vw,110px);align-items:start}
+.skills ul{list-style:none}
+.skills li{display:grid;grid-template-columns:64px 1fr;gap:18px;font-size:clamp(16px,1.9vw,18px);line-height:1.75;padding:26px 0;border-top:1px solid rgba(255,255,255,.3)}
+.skills li:first-child{border-top:0;padding-top:4px}
+.skills li .n{font-family:var(--display);font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--laranja-claro)}
+.skills li b{font-weight:600}
+.ferramentas{margin-top:8px}
+.ferramentas h3{font-family:var(--mao);font-weight:700;font-size:30px;color:var(--laranja-claro);transform:rotate(-1.5deg);margin-bottom:14px}
+.ferramentas .lista-ferramentas{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,38px);line-height:1.35;letter-spacing:.02em;margin-bottom:48px}
+.ferramentas .lista-ferramentas i{font-style:normal;color:var(--laranja-claro)}
+.ferramentas p{font-size:16.5px;line-height:1.8;color:#d8d8d8}
+.ferramentas p b{color:#fff;font-weight:600}
+
+/* ---------- projetos: índice torto, cada arte num tamanho ---------- */
+.indice{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.indice a{text-decoration:none;display:block}
+.indice a:nth-child(1){grid-column:1/6;transform:rotate(-1.2deg)}
+.indice a:nth-child(2){grid-column:6/9;margin-top:clamp(40px,7vw,96px);transform:rotate(1.4deg)}
+.indice a:nth-child(3){grid-column:9/13;transform:rotate(-.7deg)}
+.indice a:nth-child(4){grid-column:3/8;margin-top:clamp(10px,3vw,40px);transform:rotate(.9deg)}
+.indice img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:10px 10px 0 rgba(14,14,14,.16);transition:transform .2s}
+.indice a:hover img{transform:translate(-3px,-3px)}
+.indice span{display:block;margin-top:18px;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.6vw,28px);letter-spacing:.02em}
+.indice span em{font-style:normal;color:var(--laranja)}
+.indice small{display:block;margin-top:3px;font-size:14px;color:var(--cinza)}
+.projetos .nota{margin-top:clamp(48px,7vw,84px)}
+
+/* ---------- projetos: detalhe ---------- */
+.projeto{padding-top:clamp(72px,10vw,132px)}
+.projeto-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,6vw,92px);align-items:center}
+.projeto h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.4vw,78px);line-height:.98;margin-bottom:32px}
+.projeto h3 .ponto{color:var(--laranja)}
+.projeto p{font-size:clamp(15.5px,1.8vw,17.5px);line-height:1.8;margin-bottom:20px;max-width:54ch}
+.projeto .lista{list-style:none;margin-top:8px}
+.projeto .lista li{padding:11px 0;border-bottom:1px dashed #b9b9b4;font-size:15.5px}
+.projeto .lista li::before{content:"— ";color:var(--laranja);font-weight:600}
+.shot{cursor:zoom-in;border:0;background:none;padding:0;width:100%;font:inherit}
+.shot img{width:100%;box-shadow:10px 10px 0 rgba(14,14,14,.16);transition:transform .2s}
+.shot:hover img{transform:translate(-3px,-3px)}
+.legenda{margin-top:16px;font-family:var(--mao);font-weight:700;font-size:24px;color:var(--laranja);transform:rotate(-1.2deg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.duo figure:first-child{transform:rotate(-1.4deg)}
+.duo figure:nth-child(2){margin-top:52px;transform:rotate(1.2deg)}
+.solo{max-width:460px;margin-inline:auto;transform:rotate(-1.2deg)}
+.inclinada{transform:rotate(1.3deg)}
+.faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:clamp(44px,6vw,72px);align-items:start}
+.faixa figure:nth-child(odd){transform:rotate(-1.1deg)}
+.faixa figure:nth-child(even){margin-top:44px;transform:rotate(1.1deg)}
+/* design web: tela de sistema é larga, então ganha mais largura que o texto */
+.projeto.web .projeto-grid{grid-template-columns:.78fr 1.22fr}
+.projeto.web .shot img{border:2px solid var(--preto)}
+/* telas reais do sistema: grade 2x2 torta, toque amplia.
+   A prova é a tela desenhada, não o emaranhado do canvas */
+.telas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.5vw,44px);margin-top:clamp(44px,6vw,68px);align-items:start}
+.telas figure:nth-child(odd){transform:rotate(-.7deg)}
+.telas figure:nth-child(even){margin-top:clamp(28px,4vw,52px);transform:rotate(.7deg)}
+.telas .legenda{font-size:clamp(20px,2.6vw,26px)}
+@media (max-width:700px){
+  .telas{gap:14px}
+  .telas figure:nth-child(even){margin-top:30px}
+}
+/* sistema de frota: título e texto em cima, painel em largura
+   ampla embaixo — tela de sistema precisa ser lida, não encolhida
+   numa coluna estreita */
+.projeto.web.amplo .amplo-topo{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(38px,6vw,92px);align-items:start;margin-bottom:clamp(36px,5vw,56px)}
+.projeto.web.amplo .amplo-topo h3{margin-bottom:0}
+.projeto.web.amplo .amplo-img{transform:rotate(.45deg)}
+.projeto.web.amplo .amplo-img .legenda{font-size:clamp(24px,3vw,30px)}
+@media (max-width:900px){
+  .projeto.web.amplo .amplo-topo{grid-template-columns:1fr;gap:30px;margin-bottom:34px}
+}
+
+/* ---------- prova: faixa laranja de cartaz, número gigante ---------- */
+.prova{background:var(--laranja);color:#fff}
+.prova .titulo{margin-bottom:22px}
+.prova .titulo .ponto{color:var(--preto)}
+.prova .intro{max-width:54ch;font-size:17px;line-height:1.75;margin-bottom:clamp(44px,6vw,68px)}
+.prova .intro b{font-weight:600}
+.prova-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(40px,6vw,88px);align-items:start}
+.prova-grande{border-top:4px solid #fff;padding-top:26px;transform:rotate(-1deg)}
+.prova-grande .numero{font-family:var(--display);font-size:clamp(150px,19vw,252px);line-height:.85;letter-spacing:.01em}
+.prova-grande .rotulo{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:14px 0 16px}
+.prova-grande p,.prova-item p{font-size:16px;line-height:1.75;max-width:42ch}
+.prova-lista{list-style:none}
+.prova-item{display:grid;grid-template-columns:172px 1fr;gap:clamp(18px,3vw,34px);align-items:start;padding:28px 0;border-top:2px dashed rgba(255,255,255,.6)}
+.prova-item:first-child{border-top:4px solid #fff;padding-top:26px}
+.prova-item .numero{font-family:var(--display);font-size:clamp(58px,6.4vw,84px);line-height:.9;text-transform:uppercase}
+.prova-item .numero.texto{font-size:clamp(34px,3.8vw,48px);line-height:1.02;padding-top:8px}
+.prova-item .rotulo{font-weight:600;font-size:17px;margin-bottom:7px}
+.prova .nota{margin-top:clamp(40px,5vw,58px)}
+.prova .nota-mao{color:#fff;border-bottom:3px solid var(--preto);padding-bottom:2px}
+@media (max-width:900px){
+  .prova-grid{grid-template-columns:1fr}
+  .prova-grande .numero{font-size:clamp(150px,42vw,230px)}
+}
+@media (max-width:700px){
+  .prova .intro{margin-left:9%;font-size:15.5px;line-height:1.72}
+  .prova-grande{width:96%}
+  .prova-item{grid-template-columns:118px 1fr;gap:16px;padding:24px 0}
+  .prova-item:nth-child(even){margin-left:7%}
+  .prova-item .numero{font-size:54px}
+  .prova-item .numero.texto{font-size:31px}
+  .prova-item p{font-size:15px;line-height:1.7}
+  .prova .nota{margin-left:9%}
+}
+
+/* ---------- serviços ---------- */
+.servico{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,84px);padding:40px 0;border-top:2px solid rgba(255,255,255,.85)}
+.servico:last-of-type{border-bottom:2px solid rgba(255,255,255,.85)}
+.servico h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(32px,4.4vw,52px);line-height:1}
+.servico p{font-size:16.5px;line-height:1.8;color:#d8d8d8;max-width:52ch}
+.servico .btn{margin-top:24px}
+.servico .itens{margin-top:14px;font-family:var(--mao);font-weight:700;font-size:26px;line-height:1.3;color:var(--laranja-claro)}
+.ferramentas{margin-top:clamp(52px,7vw,76px)}
+.ferramentas .lista-ferramentas{margin-bottom:0}
+.como{margin-top:clamp(64px,9vw,104px)}
+.como h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(38px,5.6vw,64px);line-height:1;margin-bottom:20px}
+.como h3 .ponto{color:var(--laranja-claro)}
+.passo{display:grid;grid-template-columns:110px 1fr;gap:clamp(18px,4vw,48px);align-items:start;padding:30px 0;border-top:1px solid rgba(255,255,255,.3)}
+.passo:nth-child(even){margin-left:clamp(0px,10vw,150px)}
+.passo .n{font-family:var(--display);font-size:clamp(52px,7vw,84px);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--laranja-claro)}
+.passo h4{font-size:18px;font-weight:600;margin:8px 0 8px}
+.passo p{font-size:15.5px;line-height:1.75;color:#c9c9c9;max-width:52ch}
+
+/* ---------- pacotes (preços: edita aqui) ---------- */
+.pacotes .intro{max-width:56ch;margin:-16px 0 clamp(48px,6vw,68px);font-size:17px;line-height:1.8}
+.pacote{display:grid;grid-template-columns:1.1fr 1.25fr auto;gap:clamp(22px,4vw,60px);align-items:start;padding:40px 0;border-top:3px solid var(--preto)}
+.pacote:last-of-type{border-bottom:3px solid var(--preto)}
+/* o pacote do racha é uma faixa laranja de ponta a ponta, não uma caixinha */
+.pacote.destaque{background:var(--laranja);color:#fff;border-top:0;padding:44px clamp(20px,4vw,48px);margin:10px clamp(-48px,-4vw,-20px)}
+.pacote.destaque + .pacote{border-top:0}
+.pacote h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.8vw,44px);line-height:1}
+.pacote .pra{margin-top:12px;font-size:15px;color:var(--cinza);line-height:1.65;max-width:30ch}
+.pacote.destaque .pra{color:#f9e2d2}
+.pacote .selo{display:inline-block;margin-bottom:16px;font-family:var(--mao);font-weight:700;font-size:30px;color:#fff;transform:rotate(-3deg);border-bottom:3px solid #fff;padding-bottom:2px}
+.pacote ul{list-style:none}
+.pacote li{font-size:15.5px;line-height:1.55;padding:6px 0}
+.pacote li::before{content:"— ";color:var(--laranja);font-weight:600}
+.pacote.destaque li::before{color:#fff}
+.pacote .valor{text-align:right}
+.pacote .preco{font-family:var(--display);font-size:clamp(44px,5.4vw,68px);line-height:1;white-space:nowrap}
+.pacote .preco small{font-size:18px;font-family:var(--sans);color:var(--cinza)}
+.pacote.destaque .preco small{color:#f9e2d2}
+.pacote .por{margin:10px 0 22px;font-size:14px;color:var(--laranja);font-weight:600}
+.pacote.destaque .por{color:#fff}
+.pacote.destaque .btn{border-bottom-color:#fff}
+.pacote.destaque .btn:hover{background:#fff;color:var(--laranja)}
+.termos{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;margin-top:44px;font-size:15px;color:var(--cinza)}
+.termos span{border-top:1px dashed #b9b9b4;padding-top:12px}
+.termos b{color:var(--preto);font-weight:600}
+
+/* ---------- obrigado / contato ---------- */
+.obrigado .retrato{width:min(300px,68vw);transform:rotate(2deg)}
+.obrigado .retrato img{width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:center 18%;filter:grayscale(1);box-shadow:-16px 16px 0 var(--laranja)}
+.obrigado h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(68px,14vw,176px);line-height:.92;margin:56px 0 34px}
+.obrigado h2 .ponto{color:var(--laranja-claro)}
+.obrigado p{font-size:17.5px;line-height:1.8;color:#d8d8d8;max-width:48ch}
+.obrigado .acoes{margin-top:42px;display:flex;gap:36px;flex-wrap:wrap}
+footer .barra{border-bottom:0;border-top:2px solid #fff}
+
+/* ---------- ampliar imagem ---------- */
+.lb{position:fixed;inset:0;background:rgba(8,8,8,.96);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.open{display:flex}
+.lb img{max-height:88vh;max-width:min(1080px,100%)}
+.lb button{position:absolute;top:18px;right:18px;width:50px;height:50px;border:2px solid #fff;background:var(--preto);color:#fff;font-size:19px;cursor:pointer}
+.lb button:hover{background:var(--laranja);border-color:var(--laranja)}
+
+/* ---------- interações Ruixen (recriadas em CSS/JS puro) ---------- */
+:root{--mola:cubic-bezier(.34,1.45,.64,1);--mola-forte:cubic-bezier(.22,1.8,.36,1);--suave:cubic-bezier(.22,1,.36,1)}
+/* brilho laranja atrás da capa: fino — fraco, sobe pouco, sem quique */
+header{position:relative}
+header::before{content:"";position:absolute;inset:auto -10% -55% -10%;height:90%;background:radial-gradient(closest-side,rgba(228,87,30,.24),rgba(228,87,30,0) 72%);pointer-events:none;animation:subir-brilho 2.4s var(--suave) both}
+@keyframes subir-brilho{from{transform:translateY(14%);opacity:0}to{transform:translateY(0);opacity:1}}
+.capa,.barra{position:relative;z-index:1}
+/* título entrando letra a letra, com mola */
+.lt{display:inline-block;opacity:0;transform:translateY(.55em) rotate(5deg)}
+.play .lt{animation:letra .85s var(--mola-forte) both;animation-delay:calc(var(--i)*48ms)}
+@keyframes letra{to{opacity:1;transform:translateY(0) rotate(0)}}
+/* na capa o título é mais fino: deslocamento curto + blur, easing suave.
+   Cada palavra é um bloco só, pra quebra de linha nunca partir palavra */
+.palavra{display:inline-block;white-space:nowrap}
+.capa h1 .lt{transform:translateY(.16em);filter:blur(6px)}
+.capa h1.play .lt{animation:letra-fina 1.05s var(--suave) both;animation-delay:calc(var(--i)*24ms)}
+@keyframes letra-fina{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+/* entrada em cascata (staggered): usa translate/scale pra não brigar
+   com a rotação que cada arte já tem no transform */
+.js-anim .rv{opacity:0;translate:0 30px;scale:.985;transition:opacity .55s ease,translate .8s var(--mola),scale .8s var(--mola);transition-delay:var(--d,0ms)}
+.js-anim .capa .rv{translate:0 12px;scale:1;transition:opacity .8s ease,translate 1s var(--suave);transition-delay:var(--d,0ms)}
+.js-anim .rv.in{opacity:1;translate:0 0;scale:1}
+/* controle nunca nasce invisível esperando o scroll: quem tem
+   link/botão entra só com o deslocamento, sem o fade */
+.js-anim a.rv,.js-anim .rv:has(a,button){opacity:1}
+/* faixa laranja em marquee infinito, pausa no hover */
+.faixa-laranja{display:flex}
+.faixa-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
+.faixa-laranja:hover .faixa-track{animation-play-state:paused}
+.faixa-grupo{display:flex;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* brilho que segue o mouse nas artes do índice (spotlight) */
+.indice a{position:relative}
+.indice a::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(228,87,30,.24),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.indice a:hover::after{opacity:1}
+.indice img,.shot img{will-change:transform}
+/* botão magnético: o JS move, a mola traz de volta */
+.btn{will-change:transform}
+.btn:active{scale:.96}
+/* lightbox abrindo com mola */
+.lb.open img{animation:zoom-mola .55s var(--mola-forte) both}
+@keyframes zoom-mola{from{opacity:0;transform:scale(.82) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+/* FAQ em cascata (staggered-faq-section), sem caixinha */
+.faq{margin-top:clamp(72px,9vw,110px)}
+.faq h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(38px,5.6vw,64px);line-height:1;margin-bottom:14px}
+.faq h3 .ponto{color:var(--laranja)}
+.faq .nota{margin-bottom:36px}
+.faq-item{border-top:3px solid var(--preto)}
+.faq-item:last-child{border-bottom:3px solid var(--preto)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--display);text-transform:uppercase;font-size:clamp(21px,3vw,30px);letter-spacing:.02em;color:var(--preto);padding:24px 2px}
+.faq-q .mais{font-family:var(--sans);font-weight:600;font-size:30px;line-height:1;color:var(--laranja);transition:transform .5s var(--mola-forte);flex:none}
+.faq-item.aberto .mais{transform:rotate(135deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--mola)}
+.faq-item.aberto .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{font-size:16.5px;line-height:1.8;max-width:56ch;padding:0 2px 28px}
+.faq-a p b{font-weight:600}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.indice img,.shot img,.btn{transition:none}.faixa-track,header::before,.play .lt,.lb.open img{animation:none}.lt{opacity:1;transform:none;filter:none}.js-anim .rv{opacity:1;translate:0 0;scale:1;transition:none}.faq-a,.faq-q .mais{transition:none}}
+@media (max-width:900px){
+  .ola-grid,.skills-grid,.projeto-grid,.projeto.web .projeto-grid{grid-template-columns:1fr}
+  /* no celular/tablet o título do projeto vem antes da imagem,
+     mesmo nos projetos em que a arte fica à esquerda no desktop */
+  .projeto-grid{display:flex;flex-direction:column;gap:34px}
+  .projeto-grid>div:not(.duo){order:-1}
+  .foto{max-width:380px}
+  /* capa empilha: chamada, colagem e só depois frase e botões */
+  .capa{grid-template-columns:1fr;grid-template-areas:"texto" "visual" "apoio";row-gap:44px}
+  .capa h1{font-size:clamp(54px,9vw,80px)}
+  .capa-visual{width:min(600px,100%);margin:0 auto}
+  .indice{grid-template-columns:1fr 1fr}
+  .indice a:nth-child(n){grid-column:auto;margin-top:0}
+  .indice a:nth-child(even){margin-top:36px}
+  .faixa{grid-template-columns:1fr 1fr}
+  .servico{grid-template-columns:1fr;gap:16px}
+  .pacote{grid-template-columns:1fr;gap:20px;padding:36px 0}
+  .pacote.destaque{padding:40px 22px;margin:10px -22px}
+  .pacote .valor{text-align:left}
+  .termos{grid-template-columns:1fr}
+  .passo:nth-child(even){margin-left:0}
+}
+@media (max-width:520px){
+  .barra{font-size:12.5px;padding:14px 18px}
+  .duo{gap:14px}
+  .duo figure:nth-child(2){margin-top:34px}
+  .skills li{grid-template-columns:48px 1fr;gap:14px}
+  .passo{grid-template-columns:72px 1fr}
+  .capa .acoes,.obrigado .acoes{gap:22px}
+}
+
+/* ============================================================
+   CELULAR: programa impresso / cartaz colado na parede.
+   Nada de coluna única com a mesma margem do começo ao fim:
+   cada bloco entra desencontrado, as artes têm tamanhos
+   diferentes, os títulos vazam e giram um tico, e o laranja
+   vira marca de marcador — não texto cursivo neon.
+   ============================================================ */
+@media (max-width:700px){
+  .wrap{width:calc(100% - 36px)}
+  section{padding:62px 0}
+  /* grão de impressão, bem leve */
+  .preto{background-image:radial-gradient(rgba(255,255,255,.026) 1px,transparent 1.5px);background-size:6px 6px}
+  .claro{background-image:radial-gradient(rgba(14,14,14,.03) 1px,transparent 1.5px);background-size:6px 6px}
+  .titulo{font-size:16vw;margin-bottom:38px}
+  /* entrada mais seca no celular: sem cascata de template */
+  .js-anim .rv{translate:0 10px;scale:1;transition:opacity .45s ease,translate .55s var(--suave)}
+
+  /* barra: nome numa linha, links desencontrados embaixo */
+  .barra{flex-wrap:wrap;row-gap:7px;font-size:13px;padding:14px 18px}
+  header .barra span{flex-basis:100%}
+  header .barra a:last-child{margin-left:auto}
+  footer .barra span:last-child{flex-basis:100%;color:var(--laranja-claro)}
+
+  /* capa: chamada direta em quatro linhas, colagem embaixo dela
+     e frase/botões desencontrados — sem vazar da tela */
+  .capa{padding:42px 0 58px;row-gap:40px}
+  .capa .quem{font-size:28px;transform:rotate(-4deg) translateX(8px)}
+  .capa h1{font-size:clamp(34px,11.2vw,54px);margin-left:-2px}
+  .capa .credencial{margin-top:18px;font-size:14.5px;line-height:1.6}
+  .capa-visual{padding-bottom:46px}
+  .capa-tela{width:91%}
+  .capa-arte{width:38%}
+  .capa-tag{font-size:20px;padding:4px 10px 6px}
+  .tag-tela{top:-14px;left:10px}
+  .tag-arte{bottom:-16px}
+  .capa .frase{margin-left:10%;font-size:15.5px;line-height:1.72}
+  .capa .acoes{margin:30px 0 0 10%;flex-direction:column;align-items:flex-start;gap:20px}
+  .faixa-laranja{font-size:15px;padding:10px 0;transform:rotate(-2deg) scale(1.04)}
+
+  /* olá: começo organizado e profissional — título reto, texto
+     alinhado numa margem só e ficha com rótulo acima do valor */
+  .ola h2{font-size:27vw;margin-bottom:26px}
+  .ola p{font-size:16px;line-height:1.72;margin-bottom:20px}
+  .ficha{margin-bottom:26px}
+  .ficha>div{grid-template-columns:1fr;gap:5px;padding:15px 0}
+  .ficha dt{font-size:13.5px;padding-top:0}
+  .ficha dd{font-size:15.5px;line-height:1.62}
+  .foto{width:84%;margin:38px 0 0 auto;transform:rotate(2.6deg)}
+  .foto img{box-shadow:12px 12px 0 var(--laranja)}
+  .foto figcaption{font-size:26px}
+
+  /* skills: título empurrado, itens alternando o recuo */
+  .skills .titulo{margin-left:15%}
+  .skills li{grid-template-columns:42px 1fr;gap:13px;padding:21px 0;font-size:15.5px;line-height:1.68}
+  .skills li:nth-child(even){margin-left:9%}
+  .skills li .n{font-size:27px}
+  .ferramentas{margin:46px 0 0 7%}
+  .ferramentas .lista-ferramentas{font-size:29px;line-height:1.42;margin-bottom:40px}
+  .ferramentas p{font-size:15.5px;line-height:1.72}
+
+  /* projetos: colagem — cada arte num tamanho, nenhuma alinhada com a outra */
+  .projetos .titulo{margin-left:-4px;transform:rotate(-1deg);transform-origin:left bottom}
+  .indice{display:block}
+  .indice a{margin-bottom:46px}
+  .indice a:nth-child(1){width:94%;margin-top:0;transform:rotate(-1.7deg)}
+  .indice a:nth-child(2){width:63%;margin:-16px 0 46px auto;transform:rotate(2.1deg)}
+  .indice a:nth-child(3){width:77%;margin:0 0 46px 5%;transform:rotate(-2.5deg)}
+  .indice a:nth-child(4){width:61%;margin:0 7% 8px auto;transform:rotate(1.7deg)}
+  .indice img{box-shadow:9px 9px 0 rgba(14,14,14,.18)}
+  .indice span{display:inline-block;background:var(--papel);padding:3px 10px 0 0;font-size:24px;margin-top:0;transform:translateY(-13px) rotate(-1deg)}
+  .indice small{margin-top:-7px}
+  .projetos .nota{margin:14px 0 0 9%}
+
+  /* detalhe do projeto: título grande desencontrado, arte vazando */
+  .projeto{padding-top:70px}
+  .projeto-grid{gap:30px}
+  .projeto h3{font-size:15.5vw;margin-bottom:24px}
+  .projeto p{font-size:15.5px;line-height:1.72}
+  .projeto .inclinada,.projeto .solo{width:90%;margin:6px auto 0}
+  .duo{grid-template-columns:1.28fr .84fr;gap:12px}
+  .duo figure:nth-child(2){margin-top:66px}
+  .faixa{gap:14px;margin-inline:-7px}
+  .faixa figure:nth-child(even){margin-top:58px}
+  .legenda{font-size:21px;margin-top:12px}
+
+  /* serviços: sem filete de ponta a ponta — número à mão,
+     título torto com risquinho de marcador e bloco desencontrado */
+  .titulo.vazado{font-size:16.5vw;margin-left:-3px;transform:rotate(-1.3deg);transform-origin:left bottom;-webkit-text-stroke-width:1.6px}
+  .servico{border-top:0;padding:0;margin-bottom:56px}
+  .servico:last-of-type{border-bottom:0;margin-bottom:0}
+  .servico::before{display:block;font-family:var(--mao);font-weight:700;font-size:29px;color:var(--laranja-claro);transform:rotate(-5deg);margin-bottom:4px}
+  .servico:nth-of-type(1)::before{content:"nº 01 —"}
+  .servico:nth-of-type(2)::before{content:"nº 02 —"}
+  .servico:nth-of-type(3)::before{content:"nº 03 —"}
+  .servico:nth-of-type(4)::before{content:"nº 04 —"}
+  .servico:nth-of-type(1){width:95%}
+  .servico:nth-of-type(2){width:87%;margin-left:auto}
+  .servico:nth-of-type(3){width:91%;margin-left:6%}
+  .servico:nth-of-type(4){width:88%;margin-left:auto}
+  .servico h3{transform:rotate(-1.1deg);transform-origin:left bottom}
+  .servico:nth-of-type(1) h3{font-size:45px}
+  .servico:nth-of-type(2) h3{font-size:39px;transform:rotate(1deg)}
+  .servico:nth-of-type(3) h3{font-size:35px;line-height:1.04}
+  .servico:nth-of-type(4) h3{font-size:33px;line-height:1.04;transform:rotate(1deg)}
+  .servico h3::after{content:"";display:block;width:56px;height:6px;background:var(--laranja);margin-top:15px;transform:rotate(-1.6deg)}
+  .servico p{font-size:15.5px;line-height:1.72;color:#cfcfcf;margin-top:18px}
+  .servico .itens{display:inline;font-size:24px;line-height:1.45;color:var(--papel);background:linear-gradient(transparent 66%,rgba(194,68,15,.62) 66%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px}
+  .servico div{margin-top:2px}
+
+  /* como funciona: passos alternando o recuo, número colado no texto */
+  .como{margin-top:76px}
+  .como h3{font-size:13vw;margin-bottom:26px;transform:rotate(-1deg);transform-origin:left bottom}
+  .passo{grid-template-columns:56px 1fr;gap:15px;padding:23px 0;border-top:1px dashed rgba(255,255,255,.35)}
+  .passo:nth-child(odd){margin-right:7%}
+  .passo:nth-child(even){margin-left:12%}
+  .passo .n{font-size:53px}
+  .passo h4{margin-top:3px}
+  .passo p{font-size:15px;line-height:1.7}
+
+  /* pacotes: preço e chamada na mesma linha, destaque torto vazando */
+  .pacotes .titulo{transform:rotate(-1.5deg);transform-origin:left bottom}
+  .pacotes .intro{margin:-8px 0 42px 10%;font-size:15.5px;line-height:1.72}
+  .pacote{gap:17px;padding:33px 0}
+  .pacote h3{font-size:34px}
+  .pacote .pra{margin-top:9px}
+  .pacote li{font-size:15px}
+  .pacote .valor{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 18px}
+  .pacote .preco{font-size:57px}
+  .pacote .por{margin:0}
+  .pacote.destaque{margin:16px -22px;padding:40px 22px 44px;transform:rotate(-1.1deg)}
+  .pacote.destaque .selo{font-size:27px}
+  .termos{font-size:14.5px;gap:12px}
+  .termos span:nth-child(even){margin-left:8%}
+
+  /* faq desencontrado */
+  .faq{margin-top:76px}
+  .faq h3{font-size:12.5vw;transform:rotate(-1deg);transform-origin:left bottom}
+  .faq-item:nth-of-type(odd){margin-left:6%}
+  .faq-q{font-size:20px;padding:21px 2px}
+  .faq-a p{font-size:15.5px;line-height:1.72}
+
+  /* obrigado: retrato vazando na esquerda, título encostado na direita */
+  .obrigado .retrato{width:63vw;margin-left:-18px;transform:rotate(-3deg)}
+  .obrigado h2{font-size:17vw;text-align:right;margin:46px -5px 30px 0;transform:rotate(1deg)}
+  .obrigado p{margin-left:14%;font-size:16px;line-height:1.75}
+  .obrigado .acoes{margin:36px 0 0 14%;flex-direction:column;align-items:flex-start;gap:20px}
+}
+/* ============================================================
+   PARTE 3 — ACABAMENTO FINO (nível estúdio)
+   Só ritmo, hierarquia, alinhamento e microinteração.
+   Nenhum conteúdo, preço, projeto ou cor mudou: continua
+   laranja queimado, creme e preto quente, sem caixa genérica.
+   ============================================================ */
+:root{
+  --linha-clara:#b9b9b4;
+  --sombra:10px 10px 0 rgba(14,14,14,.16);
+  --sombra-hover:14px 14px 0 rgba(14,14,14,.20);
+  --dur-rapida:.18s; --dur-media:.32s; --dur-lenta:.6s;
+}
+body{font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;font-kerning:normal}
+::selection{background:var(--laranja);color:#fff}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+section[id],article[id]{scroll-margin-top:28px}
+
+/* hierarquia tipográfica: título equilibrado, texto sem órfã feia */
+h1,h2,h3,.prova .rotulo,.indice span{text-wrap:balance}
+p,li,dd,.termos span{text-wrap:pretty}
+.titulo,.ola h2,.projeto h3,.servico h3,.pacote h3,.como h3,.faq h3,.obrigado h2{letter-spacing:.012em}
+.capa h1{letter-spacing:.004em}
+.pacote .preco,.prova .numero,.passo .n,.skills li .n{font-variant-numeric:tabular-nums lining-nums}
+small,.capa .credencial,.pacote .por,.termos{letter-spacing:.01em}
+
+/* ritmo de espaçamento consistente entre seções e blocos
+   (só desktop: no celular vale a colagem desencontrada de cima) */
+@media (min-width:701px){
+  section{padding:clamp(80px,10vw,144px) 0}
+  .titulo{margin-bottom:clamp(48px,6vw,80px)}
+  .projeto{padding-top:clamp(80px,10vw,136px)}
+  .como{margin-top:clamp(68px,9vw,108px)}
+  .faq{margin-top:clamp(76px,9vw,112px)}
+  .ola-grid,.skills-grid{gap:clamp(48px,7vw,112px)}
+  .projeto-grid{gap:clamp(40px,6vw,96px)}
+  .duo,.faixa{gap:20px}
+}
+.ficha>div,.prova-item{border-bottom-color:var(--linha-clara)}
+.projeto .lista li,.termos span{border-bottom-color:var(--linha-clara)}
+.indice img,.shot img{box-shadow:var(--sombra)}
+
+/* alinhamento óptico: bordas da barra no mesmo eixo do conteúdo */
+@media (min-width:701px){
+  .barra{padding-inline:max(22px,calc((100% - 1180px)/2))}
+  .servico p{padding-top:7px}
+  .pacote .valor{padding-top:2px}
+  .pacote.destaque .valor{padding-top:52px}
+  .passo h4{margin-top:10px}
+  .prova-item .rotulo{margin-top:8px}
+  .skills li .n{padding-top:2px}
+}
+
+/* foco visível em qualquer fundo — inclusive sobre o laranja */
+:focus-visible{outline:3px solid var(--laranja-claro);outline-offset:4px}
+.claro :focus-visible{outline-color:var(--laranja)}
+.prova :focus-visible,.pacote.destaque :focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--preto)}
+.lb button:focus-visible{outline-color:#fff;outline-offset:3px}
+.shot:focus-visible,.indice a:focus-visible{outline-offset:6px}
+
+/* microinterações suaves, só onde há mouse de verdade */
+.btn{background-image:linear-gradient(var(--laranja),var(--laranja));background-repeat:no-repeat;background-position:0 100%;background-size:100% 0;transition:background-size var(--dur-media) var(--suave),color var(--dur-rapida) ease,border-bottom-color var(--dur-rapida) ease}
+.btn:hover{background-color:transparent;background-size:100% 100%}
+.pacote.destaque .btn{background-image:linear-gradient(#fff,#fff)}
+.barra a{padding-bottom:2px;background-image:linear-gradient(var(--laranja-claro),var(--laranja-claro));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size var(--dur-media) var(--suave),color var(--dur-rapida) ease}
+.barra a:hover{background-size:100% 2px}
+.indice img,.shot img{transition:transform var(--dur-media) var(--suave),box-shadow var(--dur-media) var(--suave)}
+.faq-q{transition:color var(--dur-rapida) ease,padding-left var(--dur-media) var(--suave)}
+.lb{transition:opacity var(--dur-media) ease}
+.shot:active img,.indice a:active img{transform:translate(0,0) scale(.995)}
+.faq-q:active .mais{scale:.88}
+.lb button{transition:background var(--dur-rapida) ease,border-color var(--dur-rapida) ease,transform var(--dur-rapida) ease}
+.lb button:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){
+  .indice a:hover img,.shot:hover img{transform:translate(-3px,-3px);box-shadow:var(--sombra-hover)}
+  .indice span{transition:color var(--dur-rapida) ease}
+  .indice a:hover span{color:var(--laranja)}
+  .faq-q:hover{color:var(--laranja);padding-left:8px}
+  .skills li,.ficha>div,.servico,.passo,.prova-item,.termos span{transition:background-color var(--dur-media) ease}
+  .skills li:hover,.passo:hover{background-color:rgba(228,87,30,.05)}
+  .ficha>div:hover,.termos span:hover{background-color:rgba(194,68,15,.05)}
+  .servico h3,.pacote h3{transition:color var(--dur-rapida) ease,translate var(--dur-media) var(--suave)}
+  .servico:hover h3{color:var(--laranja-claro);translate:6px 0}
+  .pacote:not(.destaque):hover h3{color:var(--laranja);translate:6px 0}
+  .prova-item .numero,.prova-grande .numero{transition:translate var(--dur-media) var(--suave)}
+  .prova-item:hover .numero{translate:5px 0}
+  .foto img,.obrigado .retrato img{transition:box-shadow var(--dur-media) var(--suave)}
+  .foto:hover img{box-shadow:20px 20px 0 var(--laranja)}
+  .obrigado .retrato:hover img{box-shadow:-20px 20px 0 var(--laranja)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.barra a,.indice img,.shot img,.faq-q,.lb,.lb button,.servico h3,.pacote h3{transition:none}
+}
+
+/* ============================================================
+   PARTE 4 — REVISÃO FINAL
+   Impressão/PDF: nada pode sair invisível. O conteúdo que
+   entra com o scroll aparece inteiro, o FAQ imprime aberto
+   e as cores do cartaz (preto, creme, laranja) vão pro papel.
+   ============================================================ */
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-behavior:auto}
+  section{padding:44px 0}
+  .js-anim .rv{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}
+  .lt{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  header::before,.faixa-track{animation:none!important}
+  .faq-a{grid-template-rows:1fr!important}
+  .faq-q .mais{display:none}
+  .lb{display:none!important}
+  .capa-visual,.projeto,.pacote,.prova-item,.servico,.passo,.faq-item{break-inside:avoid}
+}
+
+/* celular: página mais curta */
+@media (max-width:700px){
+  section{padding:52px 0}
+  .indice{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+  .indice a:nth-child(n){width:auto;margin:0}
+  .indice span{display:block;font-size:19px;background:none;transform:none;margin-top:12px;padding:0}
+  .indice small{margin-top:2px}
+  .telas{grid-template-columns:1fr;gap:26px}
+  .telas figure:nth-child(n){margin-top:0}
+  /* repete prazo, Canva e ajuste, já ditos em Como funciona, Pacotes e nas perguntas */
+  .prova{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= CAPA ================= -->
+<header class="preto">
+  <nav class="barra" aria-label="Navegação">
+    <span>Gustavo — 2026</span>
+    <a href="#projetos">Projetos</a>
+    <a href="#pacotes">Pacotes</a>
+  </nav>
+  <div class="wrap capa">
+    <div class="capa-texto">
+      <span class="quem">oi, eu sou o Gustavo</span>
+      <h1 aria-label="Sites e artes que fazem seu negócio parecer grande."><span class="destaque">Sites</span> e <span class="destaque">artes</span><br>que fazem seu<br>negócio parecer<br>grande<span class="ponto">.</span></h1>
+      <p class="credencial"><b>Designer &amp; desenvolvedor</b><span class="sep">·</span><b>Co-CEO da FourByte Sistemas</b><span class="sep">·</span>Bacharelado em Tecnologia da Informação (BTI)<span class="sep">·</span>UFERSA — Campus Pau dos Ferros/RN</p>
+    </div>
+    <figure class="capa-visual">
+      <a class="capa-tela" href="#projeto-sistema-frota" aria-label="Ver o projeto do sistema de frota">
+        <img src="/assets/frota-painel.webp" alt="Painel de sistema de gestão de frota com mapa ao vivo, cargas ativas, metas e status dos caminhões" decoding="async" fetchpriority="high">
+        <span class="capa-tag tag-tela">tela de sistema</span>
+      </a>
+      <a class="capa-arte" href="#projeto-quase-atletas" aria-label="Ver o projeto Quase Atletas">
+        <img src="/assets/campeao.webp" alt="Arte de campeão do Horriver Plate com foto real do time recortada e a palavra CAMPEÃO gigante atrás" decoding="async">
+        <span class="capa-tag tag-arte">arte de campeão</span>
+      </a>
+    </figure>
+    <div class="capa-apoio">
+      <p class="frase">Cliente pesquisa antes de fechar. Patrocinador também olha a apresentação antes de apostar. Por isso eu crio <b>site e arte no mesmo padrão</b>: sua empresa é achada quando o cliente procura, e seu time entra em campo com cara de grande. Arte editável no Canva, arte de jogo em até 24h.</p>
+      <div class="acoes">
+        <a class="btn" href="#projetos">Ver os trabalhos ↓</a>
+        <a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20pedir%20um%20or%C3%A7amento.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="faixa-laranja" aria-hidden="true"><div class="faixa-track"><div class="faixa-grupo"><span>Sites</span>·<span>Web design</span>·<span>Chamada de jogo</span>·<span>Tabela</span>·<span>Campeão</span>·<span>Cardápio</span>·<span>Promoção</span>·<span>Chamada de jogo</span>·<span>Tabela</span>·<span>Campeão</span>·<span>Cardápio</span>·<span>Promoção</span>·</div><div class="faixa-grupo"><span>Sites</span>·<span>Web design</span>·<span>Chamada de jogo</span>·<span>Tabela</span>·<span>Campeão</span>·<span>Cardápio</span>·<span>Promoção</span>·<span>Chamada de jogo</span>·<span>Tabela</span>·<span>Campeão</span>·<span>Cardápio</span>·<span>Promoção</span>·</div></div></div>
+</header>
+
+<!-- ================= PROJETOS ================= -->
+<section class="claro projetos" id="projetos">
+  <div class="wrap">
+    <h2 class="titulo">Projetos<span class="ponto">.</span></h2>
+    <div class="indice">
+      <a href="#projeto-quase-atletas"><img src="/assets/campeao.webp" alt="Arte de campeão do Horriver Plate no Torneio Interno Quase Atletas" loading="lazy" decoding="async"><span><em>1.</em> Quase Atletas</span><small>Torneio interno completo</small></a>
+      <a href="#projeto-panetone"><img src="/assets/natal.webp" alt="Arte vermelha de divulgação de panetones de Natal" loading="lazy" decoding="async"><span><em>2.</em> Cardápio de Natal</span><small>Arte comercial + valores</small></a>
+      <a href="#projeto-jr"><img src="/assets/jr-escolinha.webp" alt="Arte de matrículas abertas da JR Escolinha de Futebol" loading="lazy" decoding="async"><span><em>3.</em> JR Escolinha</span><small>Matrículas abertas</small></a>
+      <a href="#projeto-matchday"><img src="/assets/match-day.webp" alt="Arte Match Day do Vila Real FC contra o Bandarra" loading="lazy" decoding="async"><span><em>4.</em> Match Day</span><small>Futebol amador</small></a>
+    </div>
+    <p class="nota"><span class="nota-mao">trabalho real — toque em um projeto para ver de perto; nas artes, toque para ampliar ↑</span></p>
+
+    <!-- Design web 1: PetCerto -->
+    <article class="projeto web" id="projeto-petcerto">
+      <p class="nota" style="margin:0 0 18px"><span class="nota-mao">e também design web, no Figma ↓</span></p>
+      <div class="projeto-grid">
+        <div>
+          <h3>Pet<br>Certo<span class="ponto">.</span></h3>
+          <p>Sistema para petshop em construção, desenhado e prototipado por mim. A <span class="hl">fundação já está pronta</span>: login com perfis, permissões simuladas, navegação e identidade visual própria.</p>
+          <p>A tela inicial já apresenta a proposta da <span class="hl">visão operacional do dia</span> — o dono de negócio local bate o olho e entende como a loja vai ser acompanhada, sem precisar aprender sistema complicado. É a base sobre a qual os próximos módulos estão sendo construídos.</p>
+          <ul class="lista">
+            <li>Login com perfis e permissões simuladas</li>
+            <li>Navegação e identidade visual prontas</li>
+            <li>Tela inicial com a visão operacional do dia</li>
+          </ul>
+        </div>
+        <figure class="inclinada">
+          <button class="shot" data-full="/assets/petcerto.webp" aria-label="Ampliar detalhe da tela inicial do PetCerto"><img src="/assets/petcerto.webp" alt="Detalhe da tela inicial do PetCerto, em modo demonstração, com a visão operacional do dia" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">PetCerto — tela inicial, em demonstração</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Design web 2: sistema de frota (painel amplo + telas reais
+         ) -->
+    <article class="projeto web amplo" id="projeto-sistema-frota">
+      <div class="amplo-topo">
+        <div>
+          <h3>Sistema<br>de frota<span class="ponto">.</span></h3>
+        </div>
+        <div>
+          <p>Protótipo completo de um <span class="hl">sistema de gestão de transporte</span>: painel com frota ao vivo no mapa, cargas, motoristas, abastecimento, metas por filial, roteirização e integrações.</p>
+          <p>Não é tela solta pra enfeitar portfólio: são <span class="hl">114 telas ligadas num fluxo navegável</span> no Figma, desktop e mobile — o caminho inteiro do usuário, do login ao relatório.</p>
+          <ul class="lista">
+            <li>114 telas num protótipo só</li>
+            <li>Fluxo navegável, não só imagem bonita</li>
+            <li>Desktop e mobile desenhados</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="amplo-img">
+        <button class="shot" data-full="/assets/frota-painel.webp" aria-label="Ampliar painel do sistema de gestão de frota"><img src="/assets/frota-painel.webp" alt="Painel de sistema de gestão de frota com mapa ao vivo, cargas ativas, metas e status dos caminhões" loading="lazy" decoding="async"></button>
+        <figcaption class="legenda">painel — frota ao vivo, cargas e metas</figcaption>
+      </figure>
+      <div class="telas">
+        <figure>
+          <button class="shot" data-full="/assets/frota-mapa.webp" aria-label="Ampliar tela do mapa ao vivo do sistema de frota"><img src="/assets/frota-mapa-zoom.webp" alt="Tela Mapa ao vivo do sistema de frota, com a posição e a velocidade dos caminhões em tempo real" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">mapa ao vivo — posição e velocidade dos caminhões</figcaption>
+        </figure>
+        <figure>
+          <button class="shot" data-full="/assets/frota-rotas.webp" aria-label="Ampliar tela de planos de rota do sistema de frota"><img src="/assets/frota-rotas-zoom.webp" alt="Tela Planos de rota do sistema de frota, com o percurso montado para cada caminhão e dia" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">planos de rota — o percurso de cada caminhão no dia</figcaption>
+        </figure>
+        <figure>
+          <button class="shot" data-full="/assets/frota-cte.webp" aria-label="Ampliar tela de CT-e do sistema de frota"><img src="/assets/frota-cte-zoom.webp" alt="Tela CT-e do sistema de frota, com os conhecimentos de transporte eletrônicos emitidos e seus status" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">CT-e — documentos emitidos e status</figcaption>
+        </figure>
+        <figure>
+          <button class="shot" data-full="/assets/frota-mdfe.webp" aria-label="Ampliar tela de MDF-e do sistema de frota"><img src="/assets/frota-mdfe-zoom.webp" alt="Tela MDF-e do sistema de frota, com os manifestos de documentos fiscais de cada viagem" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">MDF-e — manifestos de cada viagem</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Projeto 1 -->
+    <article class="projeto" id="projeto-quase-atletas">
+      <div class="projeto-grid">
+        <div>
+          <h3>Quase<br>Atletas<span class="ponto">.</span></h3>
+          <p>Identidade completa do <span class="hl">Torneio Interno do Racha Quase Atletas</span>, na Arena WB: chamada oficial, arte de dia de jogo, tabela da fase de grupos, chaveamento das semifinais e a arte de campeão.</p>
+          <p>Na arte final, a <span class="hl">foto real do Horriver Plate</span> foi recortada na frente da palavra CAMPEÃO gigante, com os rostos preservados no tratamento. É a arte que o time posta e guarda.</p>
+          <ul class="lista">
+            <li>Uma identidade só, do primeiro anúncio à final</li>
+            <li>Tipografia gigante como elemento principal</li>
+            <li>Entregue editável: troque a foto e reuse na próxima edição</li>
+          </ul>
+        </div>
+        <figure class="inclinada">
+          <button class="shot" data-full="/assets/campeao.webp" aria-label="Ampliar arte de campeão do Horriver Plate"><img src="/assets/campeao.webp" alt="Arte de campeão do Horriver Plate com foto real do time recortada e a palavra CAMPEÃO gigante atrás" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">arte de campeão — Horriver Plate</figcaption>
+        </figure>
+      </div>
+      <div class="faixa">
+        <figure><button class="shot" data-full="/assets/torneio-chamada.webp" aria-label="Ampliar chamada oficial do Torneio Interno"><img src="/assets/torneio-chamada.webp" alt="Chamada oficial do Torneio Interno do Racha Quase Atletas, Arena WB, 15 de dezembro às 20h em Pau dos Ferros" loading="lazy" decoding="async"></button><figcaption class="legenda">chamada oficial</figcaption></figure>
+        <figure><button class="shot" data-full="/assets/torneio-hoje.webp" aria-label="Ampliar arte É HOJE"><img src="/assets/torneio-hoje.webp" alt="Arte É HOJE em letras gigantes, às 20h na Arena WB" loading="lazy" decoding="async"></button><figcaption class="legenda">é hoje!</figcaption></figure>
+        <figure><button class="shot" data-full="/assets/torneio-grupos.webp" aria-label="Ampliar tabela da fase de grupos"><img src="/assets/torneio-grupos.webp" alt="Tabela da fase de grupos com confrontos, horários e logos dos seis times" loading="lazy" decoding="async"></button><figcaption class="legenda">fase de grupos</figcaption></figure>
+        <figure><button class="shot" data-full="/assets/torneio-semifinais.webp" aria-label="Ampliar arte das semifinais"><img src="/assets/torneio-semifinais.webp" alt="Arte das semifinais com o chaveamento dos quatro times classificados" loading="lazy" decoding="async"></button><figcaption class="legenda">semifinais</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Projeto 2 -->
+    <article class="projeto" id="projeto-panetone">
+      <div class="projeto-grid">
+        <div class="duo">
+          <figure><button class="shot" data-full="/assets/natal.webp" aria-label="Ampliar arte de divulgação de panetones"><img src="/assets/natal.webp" alt="Arte vermelha de divulgação de panetones de Natal, com a palavra NATAL em letras prateadas" loading="lazy" decoding="async"></button><figcaption class="legenda">arte de divulgação</figcaption></figure>
+          <figure><button class="shot" data-full="/assets/natal-valores.webp" aria-label="Ampliar página de valores do cardápio"><img src="/assets/natal-valores.webp" alt="Página de valores do cardápio de panetones de Natal" loading="lazy" decoding="async"></button><figcaption class="legenda">página de valores</figcaption></figure>
+        </div>
+        <div>
+          <h3>Cardápio<br>de Natal<span class="ponto">.</span></h3>
+          <p>Arte de divulgação + página de valores para uma boleira vender <span class="hl">panetones no Natal</span>: capa que chama atenção no feed, preços organizados e agenda aberta para encomendas.</p>
+          <p>Quem vê, <span class="hl">entende o preço e já chama pra pedir</span> — sem precisar perguntar valor no direct.</p>
+          <ul class="lista">
+            <li>Capa pensada pra parar o dedo no feed</li>
+            <li>Valores claros, decisão rápida</li>
+            <li>Mesma identidade nas duas peças</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projeto 3 -->
+    <article class="projeto" id="projeto-jr">
+      <div class="projeto-grid">
+        <div>
+          <h3>JR<br>Escolinha<span class="ponto">.</span></h3>
+          <p>Arte de captação para a <span class="hl">JR Escolinha de Futebol</span> anunciar a nova categoria Sub 13 na Arena WB.</p>
+          <p>Chamada grande e o essencial em blocos — <span class="hl">categoria, início e local</span> — com o contato direto no rodapé. O pai ou a mãe bate o olho e já sabe como matricular.</p>
+          <ul class="lista">
+            <li>Informação essencial sem poluir a arte</li>
+            <li>Contato e Instagram em destaque</li>
+            <li>Azul da escolinha como identidade da peça</li>
+          </ul>
+        </div>
+        <figure class="solo">
+          <button class="shot" data-full="/assets/jr-escolinha.webp" aria-label="Ampliar arte de matrículas da JR Escolinha"><img src="/assets/jr-escolinha.webp" alt="Arte de matrículas abertas da JR Escolinha de Futebol, nova categoria Sub 13 na Arena WB" loading="lazy" decoding="async"></button>
+          <figcaption class="legenda">matrículas abertas — Sub 13</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Projeto 4 -->
+    <article class="projeto" id="projeto-matchday">
+      <div class="projeto-grid">
+        <div class="duo">
+          <figure><button class="shot" data-full="/assets/match-day.webp" aria-label="Ampliar arte Match Day Vila Real contra Bandarra"><img src="/assets/match-day.webp" alt="Arte Match Day do Vila Real FC contra o Bandarra, jogador recortado em campo, no Estádio Hiltão" loading="lazy" decoding="async"></button><figcaption class="legenda">Vila Real x Bandarra</figcaption></figure>
+          <figure><button class="shot" data-full="/assets/proximo-confronto.webp" aria-label="Ampliar arte Próximo Confronto Bandarra contra USJ"><img src="/assets/proximo-confronto.webp" alt="Arte Próximo Confronto com os escudos do Bandarra e do USJ lado a lado, sábado 15 de agosto às 16h30 no Estádio Hiltão" loading="lazy" decoding="async"></button><figcaption class="legenda">Bandarra x USJ</figcaption></figure>
+        </div>
+        <div>
+          <h3>Match<br>Day<span class="ponto">.</span></h3>
+          <p>Artes de chamada para o futebol amador no <span class="hl">Estádio Hiltão</span>: o Match Day do Vila Real FC contra o Bandarra, com o jogador recortado em cena, e o Próximo Confronto do Bandarra contra o USJ.</p>
+          <p>Duas linguagens pro mesmo objetivo: <span class="hl">anunciar o jogo, valorizar os escudos</span> e fazer a torcida saber onde e quando estar.</p>
+          <ul class="lista">
+            <li>Jogador recortado e ambientado no estádio</li>
+            <li>Escudos dos dois times em destaque</li>
+            <li>Data, horário e local legíveis em segundos</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PROVA =================
+     Só número que dá pra conferir nos projetos acima
+     e no que vai na entrega. Nada de depoimento inventado. -->
+<section class="prova" id="prova">
+  <div class="wrap">
+    <h2 class="titulo">Prova real<span class="ponto">.</span></h2>
+    <p class="intro">Site e arte no mesmo padrão — e o padrão se mede: <b>escala no protótipo, prazo na arte e arquivo que continua seu depois da entrega.</b></p>
+    <div class="prova-grid">
+      <article class="prova-grande">
+        <div class="numero"><span class="num" data-to="114">114</span></div>
+        <h3 class="rotulo">telas ligadas no Figma</h3>
+        <p>Protótipo de sistema de frota com o fluxo navegável inteiro, desktop e mobile. Não é tela solta pra enfeitar portfólio: é o caminho completo do usuário, desenhado e ligado.</p>
+      </article>
+      <ul class="prova-lista">
+        <li class="prova-item">
+          <div class="numero"><span class="num" data-to="24">24</span>h</div>
+          <div>
+            <h3 class="rotulo">arte de jogo entregue</h3>
+            <p>Prazo da arte de jogo: você manda o briefing e a arte fica pronta para postar em até 24h. Jogo no sábado, arte na sexta.</p>
+          </div>
+        </li>
+        <li class="prova-item">
+          <div class="numero texto">Canva<br>+ PNG</div>
+          <div>
+            <h3 class="rotulo">na entrega, os dois</h3>
+            <p>Arquivo editável no Canva, montado elemento por elemento pra você reusar, mais o PNG em alta pronto pra postar.</p>
+          </div>
+        </li>
+        <li class="prova-item">
+          <div class="numero">1</div>
+          <div>
+            <h3 class="rotulo">rodada de ajuste inclusa</h3>
+            <p>Você vê a prévia antes da entrega final, pede o ajuste e eu corrijo. Uma rodada inclusa por arte.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="nota"><span class="nota-mao">confira nos projetos aí em cima ↑</span></p>
+  </div>
+</section>
+
+<!-- ================= OLÁ / SOBRE ================= -->
+<section class="claro ola" id="sobre">
+  <div class="wrap ola-grid">
+    <div>
+      <h2>Olá<span class="ponto">,</span></h2>
+      <p><span class="hl">Me chamo Gustavo</span>, designer e desenvolvedor. Trabalho com duas frentes, no mesmo nível: <span class="hl">site e arte</span>. Site para sua empresa ser encontrada quando o cliente procura; arte para seu time, campeonato ou negócio aparecer com padrão profissional. Do conceito à entrega — e, nas artes, com arquivo editável no Canva para você reusar quando quiser.</p>
+      <dl class="ficha">
+        <div>
+          <dt>Empresa</dt>
+          <dd><b>Co-CEO da FourByte Sistemas</b> — software sob medida para pequenas e médias empresas.</dd>
+        </div>
+        <div>
+          <dt>Formação</dt>
+          <dd><b>Bacharelado em Tecnologia da Informação</b> <span class="sigla">(BTI)</span> — UFERSA, Campus Pau dos Ferros/RN. Também cursa <b>Engenharia de Software</b>.</dd>
+        </div>
+        <div>
+          <dt>Atuação</dt>
+          <dd><b>Criação de sites e artes (web design)</b> — sites, landing pages e sistemas sob medida; identidade visual para esporte amador, negócios locais e Instagram.</dd>
+        </div>
+        <div>
+          <dt>Experiência</dt>
+          <dd><b>Esporte amador e negócios locais</b> — torneio interno completo, cardápio comercial, captação de escolinha e artes de chamada de jogo.</dd>
+        </div>
+      </dl>
+    </div>
+    <figure class="foto">
+      <img src="/assets/gustavo.webp" alt="Retrato de Gustavo de camisa social preta e óculos, sorrindo, em preto e branco" loading="lazy" decoding="async">
+      <figcaption>Gustavo <span>— designer &amp; desenvolvedor</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS (com skills) ================= -->
+<section class="preto">
+  <div class="wrap">
+    <h2 class="titulo vazado">Serviços<span class="ponto">.</span></h2>
+    <article class="servico">
+      <h3>Sites &amp; web design</h3>
+      <div>
+        <p>Site, landing page ou sistema sob medida para seu negócio, do protótipo no Figma à entrega. Orçamento fechado pelo WhatsApp, conforme o projeto.</p>
+        <p class="itens">site institucional, landing page, sistema sob medida</p>
+        <a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20de%20site%20%2F%20web%20design%20para%20o%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Pedir orçamento de site →</a>
+      </div>
+    </article>
+    <article class="servico">
+      <h3>Arte esportiva</h3>
+      <div>
+        <p>Identidade visual para racha, arena e campeonato amador — uma identidade só, do anúncio até a taça, com recorte e tratamento de foto preservando os rostos como eles são.</p>
+        <p class="itens">chamada de jogo, resultado, tabela, artilheiro, semifinal e final, campeão</p>
+      </div>
+    </article>
+    <article class="servico">
+      <h3>Arte comercial</h3>
+      <div>
+        <p>Para negócio local que vende pelo Instagram: a oferta clara, bonita e fácil de compartilhar — cardápio que seu cliente entende sem precisar perguntar o preço.</p>
+        <p class="itens">cardápio, promoção, agenda aberta, lançamento, data comemorativa</p>
+      </div>
+    </article>
+    <article class="servico">
+      <h3>Identidade p/ Instagram</h3>
+      <div>
+        <p>Perfil organizado que passa confiança antes mesmo da primeira mensagem, com templates editáveis no Canva para você reusar sem depender de mim.</p>
+        <p class="itens">capas de destaque, padrão de post, templates editáveis no Canva</p>
+      </div>
+    </article>
+    <div class="ferramentas">
+      <h3>ferramentas que uso:</h3>
+      <p class="lista-ferramentas">Figma <i>/</i> Canva <i>/</i> HTML <i>/</i> CSS <i>/</i> JavaScript <i>/</i> Ruixen UI</p>
+    </div>
+
+    <div class="como">
+      <h3>Como funciona<span class="ponto">:</span></h3>
+      <div class="passo"><div class="n">1</div><div><h4>Briefing rápido</h4><p>Você manda foto, nomes, data e o que precisa anunciar. Sem formulário eterno.</p></div></div>
+      <div class="passo"><div class="n">2</div><div><h4>Conceito</h4><p>Monto a arte na identidade do seu time ou negócio — não é template genérico.</p></div></div>
+      <div class="passo"><div class="n">3</div><div><h4>Prévia e ajuste</h4><p>Você vê antes, pede o ajuste e eu corrijo. Uma rodada de ajuste inclusa.</p></div></div>
+      <div class="passo"><div class="n">4</div><div><h4>Entrega</h4><p>PNG em alta pronto pra postar + arquivo editável no Canva. Arte de jogo em até 24h.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACOTES E PREÇOS =================
+     Os botões abrem o WhatsApp (83) 99645-3021 com a mensagem
+     pronta de cada pacote — se o preço mudar, atualize também
+     o texto codificado no link wa.me do botão.
+     Pra mudar um valor, é só trocar o número em .preco.
+     Valores de lançamento — ajusta conforme a demanda. -->
+<section class="claro pacotes" id="pacotes">
+  <div class="wrap">
+    <h2 class="titulo">Pacotes<span class="ponto">.</span></h2>
+    <p class="intro">Escolha o formato e me chame para um orçamento. Comece com uma arte avulsa para testar o padrão; se seu racha ou campeonato posta toda semana, veja os pacotes mensais.</p>
+
+    <article class="pacote">
+      <div><h3>Arte avulsa</h3><p class="pra">Pra testar ou resolver um jogo específico.</p></div>
+      <ul><li>1 arte (chamada, resultado ou tabela)</li><li>Entrega em até 24h</li><li>Editável no Canva + PNG em alta</li><li>1 rodada de ajuste</li></ul>
+      <div class="valor"><a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20uma%20arte%20avulsa.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F">Pedir orçamento</a></div>
+    </article>
+
+    <article class="pacote destaque">
+      <div><span class="selo">o mais pedido pro racha!</span><h3>Pacote Racha</h3><p class="pra">Pro racha que posta toda semana e quer identidade própria.</p></div>
+      <ul><li>8 artes por mês</li><li>Chamada, resultado, tabela e artilheiro</li><li>Identidade visual fixa do racha</li><li>Entrega em até 24h por arte</li><li>Editável no Canva + PNG em alta</li><li>1 rodada de ajuste por arte</li></ul>
+      <div class="valor"><a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20o%20Pacote%20Racha.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F">Pedir orçamento</a></div>
+    </article>
+
+    <article class="pacote">
+      <div><h3>Pacote Campeonato</h3><p class="pra">Pra campeonato e arena com rodada completa e mata-mata.</p></div>
+      <ul><li>16 artes por mês</li><li>Tudo do Pacote Racha</li><li>Arte de campeão inclusa</li><li>Semifinal, final e artilheiro</li><li>Prioridade na fila de entrega</li><li>Editável no Canva + PNG em alta</li></ul>
+      <div class="valor"><a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20o%20Pacote%20Campeonato.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F">Pedir orçamento</a></div>
+    </article>
+
+    <article class="pacote">
+      <div><h3>Cardápio / arte comercial</h3><p class="pra">Pra negócio local: cardápio, promoção ou agenda aberta.</p></div>
+      <ul><li>1 peça comercial completa</li><li>Valores e oferta organizados</li><li>Editável no Canva + PNG em alta</li><li>1 rodada de ajuste</li></ul>
+      <div class="valor"><a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20card%C3%A1pio%20%2F%20arte%20comercial.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F">Pedir orçamento</a></div>
+    </article>
+
+    <div class="termos">
+      <span><b>Entrega:</b> até 24h para arte de jogo</span>
+      <span><b>Formato:</b> editável no Canva + PNG em alta</span>
+      <span><b>Ajuste:</b> 1 rodada inclusa por arte</span>
+      <span><b>Pagamento:</b> combinado no WhatsApp antes de começar</span>
+    </div>
+
+    <!-- FAQ em cascata, no padrão staggered-faq da Ruixen -->
+    <div class="faq">
+      <h3>Pergunta direta<span class="ponto">.</span></h3>
+      <p class="nota"><span class="nota-mao">resposta direta também ↓</span></p>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-resposta-1">Em quanto tempo fica pronta?<span class="mais" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-resposta-1"><div><p>Arte de jogo em <b>até 24h</b> — jogo no sábado, arte na sexta. Cardápio e peça comercial a gente combina o prazo no WhatsApp, conforme a peça.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-resposta-2">Preciso mandar o quê?<span class="mais" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-resposta-2"><div><p>Foto do time ou do produto, nomes, data, horário e local. <b>Sem formulário eterno</b>: mande no WhatsApp que eu monto.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-resposta-3">Consigo editar depois?<span class="mais" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-resposta-3"><div><p>Sim. Entrego o <b>arquivo editável no Canva</b>, montado elemento por elemento, mais o PNG em alta pronto para postar. Você troca foto, nome e placar quando quiser.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-resposta-4">E se eu quiser mudar algo?<span class="mais" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-resposta-4"><div><p>Você vê a <b>prévia antes</b> da entrega final e tem <b>1 rodada de ajuste inclusa</b> por arte.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-resposta-5">Como pago?<span class="mais" aria-hidden="true">+</span></button>
+        <div class="faq-a" id="faq-resposta-5"><div><p>Combinado <b>no WhatsApp antes de começar</b>, preço fechado e sem surpresa. Toque no botão do pacote que você quer: a conversa já abre com a mensagem pronta.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBRIGADO / CONTATO ================= -->
+<section class="preto obrigado" id="contato">
+  <div class="wrap">
+    <div class="retrato"><img src="/assets/gustavo.webp" alt="Retrato de Gustavo em preto e branco" loading="lazy" decoding="async"></div>
+    <h2>Obrigado<span class="ponto">!</span></h2>
+    <p>Sua ideia merece sair do papel — site, arte ou os dois. Me chame no WhatsApp e me conte o que você precisa: se for site, me conte do seu negócio; se for arte, mande a foto do time ou do produto.</p>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/5583996453021?text=Ol%C3%A1%2C%20Gustavo%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn" href="https://instagram.com/gugaducortte_" target="_blank" rel="noopener">Instagram · @gugaducortte_</a>
+      <a class="btn" href="#pacotes">Rever os pacotes ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer class="preto">
+  <div class="barra">
+    <span>Gustavo — 2026</span>
+    <span>Portfólio</span>
+    <span>Criação de sites &amp; artes</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button id="lbClose" aria-label="Fechar">✕</button><img id="lbImg" alt="Arte ampliada"></div>
+<script>
+var semMovimento=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ponteiroFino=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ampliar arte */
+var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbVoltar=null;
+document.querySelectorAll('.shot').forEach(function(b){b.addEventListener('click',function(){lbVoltar=b;var im=b.querySelector('img');if(im&&im.alt)lbImg.alt=im.alt;lbImg.src=b.getAttribute('data-full');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus();});});
+function closeLb(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lbImg.removeAttribute('src');document.body.style.overflow='';if(lbVoltar)lbVoltar.focus();}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+
+/* título letra a letra (efeito de texto da Ruixen): cada palavra
+   vira um bloco só, pra linha nunca partir no meio da palavra,
+   e o <br> da chamada é preservado */
+document.querySelectorAll('.capa h1,.obrigado h2').forEach(function(el){
+  if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.textContent);
+  var i=0,html='';
+  el.childNodes.forEach(function(no){
+    if(no.nodeType===1&&no.tagName==='BR'){html+='<br>';return;}
+    var cls=no.nodeType===1?'lt '+no.className:'lt';
+    no.textContent.split(/(\s+)/).forEach(function(parte){
+      if(!parte)return;
+      if(/^\s+$/.test(parte)){html+=' ';return;}
+      html+='<span class="palavra" aria-hidden="true">';
+      parte.split('').forEach(function(ch){
+        html+='<span class="'+cls+'" style="--i:'+(i++)+'">'+ch+'</span>';
+      });
+      html+='</span>';
+    });
+  });
+  el.innerHTML=html;
+});
+
+/* entrada em cascata: quem entra junto, entra um atrás do outro */
+var alvos=document.querySelectorAll('.capa .quem,.capa .credencial,.capa-visual,.capa .frase,.capa .acoes,.titulo,.ola h2,.ola p,.ficha>div,.foto,.ferramentas h3,.ferramentas .lista-ferramentas,.ferramentas p,.indice a,.projetos .nota,.prova .intro,.prova-grande,.prova-item,.prova .nota,.projeto h3,.projeto p,.projeto .lista li,.projeto figure,.servico,.passo,.pacotes .intro,.pacote,.termos span,.faq h3,.faq .nota,.faq-item,.obrigado .retrato,.obrigado p,.obrigado .acoes');
+if(semMovimento||!('IntersectionObserver' in window)){
+  document.querySelectorAll('.capa h1,.obrigado h2').forEach(function(el){el.classList.add('play');});
+}else{
+  document.documentElement.classList.add('js-anim');
+  alvos.forEach(function(el){el.classList.add('rv');});
+  var io=new IntersectionObserver(function(entradas){
+    var fila=0;
+    entradas.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var passo=en.target.closest('header')?50:70;
+      en.target.style.setProperty('--d',Math.min(fila++,6)*passo+'ms');
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  alvos.forEach(function(el){io.observe(el);});
+  /* capa entra já no carregamento, mesmo se a ação estiver
+     um tico abaixo da dobra no celular — botão nunca invisível */
+  document.querySelectorAll('header .rv').forEach(function(el,i){
+    el.style.setProperty('--d',(i*50)+'ms');
+    io.unobserve(el);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('in');});});
+  });
+  var ioTitulo=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){if(en.isIntersecting){en.target.classList.add('play');ioTitulo.unobserve(en.target);}});
+  },{threshold:.3});
+  document.querySelectorAll('.capa h1,.obrigado h2').forEach(function(el){ioTitulo.observe(el);});
+}
+
+/* preço contando quando o pacote aparece */
+function contar(el){
+  var fim=+el.getAttribute('data-to'),ini=null;
+  if(semMovimento){el.textContent=fim;return;}
+  function passo(t){
+    if(!ini)ini=t;
+    var p=Math.min((t-ini)/750,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(fim*e);
+    if(p<1)requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+if('IntersectionObserver' in window){
+  var ioPreco=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){if(en.isIntersecting){contar(en.target);ioPreco.unobserve(en.target);}});
+  },{threshold:.6});
+  document.querySelectorAll('.num').forEach(function(el){ioPreco.observe(el);});
+}
+
+/* FAQ: abre um, fecha os outros */
+document.querySelectorAll('.faq-item').forEach(function(item){
+  var btn=item.querySelector('.faq-q');
+  btn.addEventListener('click',function(){
+    var estavaAberto=item.classList.contains('aberto');
+    document.querySelectorAll('.faq-item.aberto').forEach(function(o){
+      o.classList.remove('aberto');o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!estavaAberto){item.classList.add('aberto');btn.setAttribute('aria-expanded','true');}
+  });
+});
+
+/* toque tátil da Ruixen: botão magnético com mola de verdade */
+if(ponteiroFino&&!semMovimento){
+  document.querySelectorAll('.btn').forEach(function(btn){
+    var naCapa=!!btn.closest('.capa');
+    var rigidez=naCapa?.09:.16,amortecimento=naCapa?.8:.72,forcaX=naCapa?.14:.28,forcaY=naCapa?.22:.42;
+    var x=0,y=0,vx=0,vy=0,alvoX=0,alvoY=0,rodando=false;
+    function mola(){
+      vx+=(alvoX-x)*rigidez;vy+=(alvoY-y)*rigidez;vx*=amortecimento;vy*=amortecimento;x+=vx;y+=vy;
+      btn.style.transform='translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px)';
+      if(Math.abs(vx)>.05||Math.abs(vy)>.05||Math.abs(alvoX-x)>.1||Math.abs(alvoY-y)>.1){requestAnimationFrame(mola);}
+      else{rodando=false;if(!alvoX&&!alvoY)btn.style.transform='';}
+    }
+    function acorda(){if(!rodando){rodando=true;requestAnimationFrame(mola);}}
+    btn.addEventListener('pointermove',function(e){
+      var r=btn.getBoundingClientRect();
+      alvoX=(e.clientX-r.left-r.width/2)*forcaX;
+      alvoY=(e.clientY-r.top-r.height/2)*forcaY;
+      acorda();
+    });
+    btn.addEventListener('pointerleave',function(){alvoX=0;alvoY=0;acorda();});
+  });
+
+  /* arte inclinando na mão + brilho seguindo o mouse */
+  document.querySelectorAll('.indice a').forEach(function(a){
+    var img=a.querySelector('img');
+    a.addEventListener('pointermove',function(e){
+      var r=a.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      a.style.setProperty('--mx',(px*100)+'%');
+      a.style.setProperty('--my',(py*100)+'%');
+      img.style.transition='transform .12s ease-out';
+      img.style.transform='perspective(700px) rotateX('+((.5-py)*7).toFixed(2)+'deg) rotateY('+((px-.5)*7).toFixed(2)+'deg) translate(-3px,-3px)';
+    });
+    a.addEventListener('pointerleave',function(){
+      img.style.transition='transform .7s cubic-bezier(.22,1.8,.36,1)';
+      img.style.transform='';
+    });
+  });
+}
+</script>
+</body>
+</html>

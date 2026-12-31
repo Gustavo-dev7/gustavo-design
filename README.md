@@ -21,3 +21,7 @@ Site estático de portfólio (artes esportivas e comerciais). Sem backend, sem b
 
 ## Editar
 Preços e textos estão no `index.html`; as imagens ficam na pasta `assets/`. Para trocar uma arte, substitua o arquivo correspondente.
+
+## Versão sem preços (/bio)
+
+`bio/index.html` é gerado a partir do `index.html`. Depois de mudar o site, rode `python3 gerar-bio.py`.
